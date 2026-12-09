@@ -74,8 +74,8 @@ def format_data(data):
     
     data_aligned = xr.Dataset(
         {
-            "UVEL": mask*UVEL_new,
-            "VVEL": mask*VVEL_new,
+            "UVEL": UVEL_new.where(~np.isnan(mask)),
+            "VVEL": VVEL_new.where(~np.isnan(mask)),
         },
         coords={
             "lon": data["XC"].values,
